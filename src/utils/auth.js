@@ -1,6 +1,7 @@
-// Only addresses on the exact domain uol.edu.pk are allowed (no sub-domains, no look-alikes).
-// Accept exact uol.edu.pk and all its subdomains.
-export const UOL_EMAIL = /^[a-z0-9._%+-]+@(?:[a-z0-9-]+\.)+uol\.edu\.pk$/i;
+// Accepts uol.edu.pk and its sub-domains (e.g. student.uol.edu.pk).
+// Look-alikes such as notuol.edu.pk or uol.edu.pk.evil.com are rejected.
+export const UOL_EMAIL = /^[a-z0-9._%+-]+@([a-z0-9-]+\.)*uol\.edu\.pk$/i;
+
 export function isUolEmail(email) {
   return UOL_EMAIL.test(String(email).trim());
 }

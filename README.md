@@ -17,14 +17,14 @@ npm run preview    # serve the production build
 
 ## Login
 
-`/login` has **Log in** and **Create account** tabs. Only university emails on the exact domain
-`@uol.edu.pk` are accepted (other domains, sub-domains such as `x@mail.uol.edu.pk` and look-alikes such as
-`x@uol.edu.pk.evil.com` are rejected). Every app page requires login; logged-out visitors are redirected to `/login`.
+`/login` has **Log in** and **Create account** tabs. Only university emails whose domain ends with
+`uol.edu.pk` are accepted (`x@uol.edu.pk`, `x@student.uol.edu.pk`). Other domains and look-alikes such as
+`x@notuol.edu.pk` or `x@uol.edu.pk.evil.com` are rejected. Every app page requires login; logged-out visitors are redirected to `/login`.
 
 This is **frontend-only demo auth**: there is no server, so the password (min. 8 characters) is neither stored nor
 verified, and the "Continue as" Student/Organizer choice stands in for real roles. When you add the Express/MongoDB
 backend, replace `login` / `logout` in `src/context/AppContext.jsx` with real API calls and enforce the
-`@uol.edu.pk` rule on the server too (the check in `src/utils/auth.js` can be bypassed in a browser).
+`uol.edu.pk` rule on the server too (the check in `src/utils/auth.js` can be bypassed in a browser).
 
 ## Demo guide
 

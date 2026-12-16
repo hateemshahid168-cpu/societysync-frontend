@@ -24,7 +24,7 @@ export default function Login() {
 
   const validateEmail = (value) => {
     if (!value.trim()) return 'Enter your university email.';
-    if (!isUolEmail(value)) return 'Only university emails ending with @uol.edu.pk can sign in.';
+    if (!isUolEmail(value)) return 'Only university emails ending with uol.edu.pk can sign in.';
     return '';
   };
 
@@ -89,7 +89,7 @@ export default function Login() {
           </div>
 
           <h2>{mode === 'signup' ? 'Create your account' : 'Welcome back'}</h2>
-          <p className="auth__sub">Use your university email ending with <strong>@uol.edu.pk</strong>.</p>
+          <p className="auth__sub">Use your university email ending with <strong>uol.edu.pk</strong>.</p>
 
           {location.state?.from && (
             <div className="auth__notice">
@@ -198,7 +198,7 @@ export default function Login() {
 
           <p className="auth__demo">
             Demo mode: there is no server yet, so your password is not stored or checked. Only the{' '}
-            <strong>@uol.edu.pk</strong> email rule is enforced.
+            <strong>uol.edu.pk</strong> email rule is enforced.
           </p>
 
           <p className="auth__switch">
