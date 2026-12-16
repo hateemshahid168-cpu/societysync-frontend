@@ -1,6 +1,5 @@
 // Only addresses on the exact domain uol.edu.pk are allowed (no sub-domains, no look-alikes).
-export const UOL_EMAIL = /^[a-z0-9._%+-]+@uol\.edu\.pk$/i;
-
+export const UOL_EMAIL = /^[a-z0-9._%+-]+@([a-z0-9-]+\.)*uol\.edu\.pk$/i;
 export function isUolEmail(email) {
   return UOL_EMAIL.test(String(email).trim());
 }
