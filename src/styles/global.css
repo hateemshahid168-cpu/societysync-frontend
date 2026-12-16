@@ -1,0 +1,317 @@
+/* ============ Design tokens (from the SocietySync Figma file) ============ */
+:root {
+  --navy: #131d39;
+  --navy-2: #323d65;
+  --navy-3: #343f77;
+  --purple: #635bff;
+  --purple-dark: #5048e5;
+  --purple-light: #efedff;
+  --purple-soft: #bdb8ff;
+  --blue-soft: #eaf4ff;
+  --bg: #f7f8fc;
+  --white: #ffffff;
+  --text: #19233d;
+  --muted: #78839b;
+  --border: #e5e8f1;
+  --success: #139e7b;
+  --success-bg: #e3f7ef;
+  --warn: #b7791f;
+  --warn-bg: #fff4e0;
+  --danger: #d6336c;
+  --danger-bg: #ffe7ef;
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 1px 2px rgba(19, 29, 57, 0.05);
+  --shadow: 0 6px 24px rgba(19, 29, 57, 0.07);
+  --shadow-lg: 0 18px 48px rgba(19, 29, 57, 0.16);
+
+  --sidebar-w: 240px;
+  --topbar-h: 76px;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(99, 91, 255, 0.45);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ============ Buttons ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 43px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.18s, box-shadow 0.18s;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--purple);
+  color: #fff;
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--purple-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(99, 91, 255, 0.28);
+}
+
+.btn--ghost {
+  background: #fff;
+  color: var(--purple);
+  border-color: var(--border);
+}
+.btn--ghost:hover:not(:disabled) {
+  border-color: var(--purple);
+  background: var(--purple-light);
+}
+
+.btn--light {
+  background: #fff;
+  color: var(--navy);
+}
+.btn--light:hover {
+  background: var(--purple-light);
+}
+
+.btn--outline-light {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn--danger {
+  background: var(--danger);
+  color: #fff;
+}
+.btn--danger:hover {
+  filter: brightness(0.93);
+}
+
+.btn--danger-soft {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.btn--danger-soft:hover {
+  filter: brightness(0.96);
+}
+
+.btn--lg {
+  height: 50px;
+  padding: 0 26px;
+  font-size: 15px;
+}
+.btn--sm {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.btn--block {
+  width: 100%;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+}
+.icon-btn:hover {
+  background: var(--purple-light);
+  color: var(--purple);
+}
+.icon-btn--danger:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.link-strong {
+  color: var(--purple);
+  font-weight: 700;
+  font-size: 14px;
+}
+.link-strong:hover {
+  text-decoration: underline;
+}
+
+/* ============ Badges ============ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--purple-light);
+  color: var(--purple);
+}
+.badge--open { background: var(--success-bg); color: var(--success); }
+.badge--filling { background: var(--warn-bg); color: var(--warn); }
+.badge--full { background: var(--danger-bg); color: var(--danger); }
+.badge--done { background: #eef0f6; color: var(--muted); }
+.badge--registered { background: var(--purple-light); color: var(--purple); }
+
+/* ============ Cards & grids ============ */
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
+}
+
+.stack {
+  display: grid;
+  gap: 14px;
+}
+
+/* ============ Forms ============ */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.field label {
+  font-size: 14px;
+  font-weight: 700;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 15px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+}
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: #cfd4e6;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px rgba(99, 91, 255, 0.14);
+}
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea {
+  border-color: var(--danger);
+}
+.field__error {
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 500;
+}
+.field__hint {
+  color: var(--muted);
+  font-size: 13px;
+}
